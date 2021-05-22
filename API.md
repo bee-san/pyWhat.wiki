@@ -1,5 +1,5 @@
-```
-import pywhat
-what_obj = What_Object()
-identified_output = what_obj.what_is_this(text_input)
+```py
+from pywhat import identifier
+id = identifier.Identifier()
+id.identify(text, api=True)
 ```
