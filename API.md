@@ -41,7 +41,6 @@ We start by importing the necessary libraries:
 
 ```py
 from pywhat import pywhat_tags, Distribution
-from pywhat.helper import CaseInsensitiveSet, InvalidTag, load_regexes
 ```
 
 Now we can make a filter:
@@ -72,7 +71,6 @@ Let's make another filter:
 
 ```py
 from pywhat import pywhat_tags, Distribution
-from pywhat.helper import CaseInsensitiveSet, InvalidTag, load_regexes
 
 filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
 filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
@@ -84,7 +82,6 @@ Distributions support logical operators! Want every tag that's in both `filter1`
 
 ```py
 from pywhat import pywhat_tags, Distribution
-from pywhat.helper import CaseInsensitiveSet, InvalidTag, load_regexes
 
 filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
 filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
@@ -96,7 +93,6 @@ Or:
 
 ```py
 from pywhat import pywhat_tags, Distribution
-from pywhat.helper import CaseInsensitiveSet, InvalidTag, load_regexes
 
 filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
 filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
@@ -109,7 +105,6 @@ We also support **logical or**! Get all the items in distribution1 or distributi
 
 ```py
 from pywhat import pywhat_tags, Distribution
-from pywhat.helper import CaseInsensitiveSet, InvalidTag, load_regexes
 
 filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
 filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
