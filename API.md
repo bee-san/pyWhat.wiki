@@ -137,6 +137,6 @@ r.identify(text, api=True)
 Or you can call it in the identifier:
 
 ```py
-dist = Distribution(filter2)
-r.identify(text, dist)
+no_networking_tags = Distribution(filter2)
+r.identify(text, dist=no_networking_tags, api=True)
 ```
