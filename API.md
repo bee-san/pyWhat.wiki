@@ -122,3 +122,21 @@ dist |= Distribution(filter3)
 r = identifier.Identifier(dist)
 r.identify(text, api=True)
 ```
+
+## Using Distributions and Identifier
+
+There are 2 ways to use distributions with identifiers.
+
+You can assign one per object:
+
+```py
+r = identifier.Identifier(dist)
+r.identify(text, api=True)
+```
+
+Or you can call it in the identifier:
+
+```py
+dist = Distribution(filter2)
+r.identify(text, dist)
+```
