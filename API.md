@@ -24,8 +24,8 @@ PyWhat has its own API, it will return a JSON object like:
 To use this API, run this code:
 
 ```py
-from pywhat import identifier
-id = identifier.Identifier()
+from pywhat import Identifier
+id = Identifier()
 id.identify(text, api=True)
 ```
 
@@ -50,7 +50,7 @@ filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifier
 ```
 
 We only support:
-* MinRarity
+* MinRarity.
 Rarity is a measure of how unlikely it is for something to be a false-positive. Rarity of 1 == it can't be a false positive.
 
 Rarity of 0.1 == Very likely to be a false positive.
@@ -59,12 +59,12 @@ MinRarity is the absolute minimum you'll want to see. Up this to avoid false pos
 * MaxRarity
 
 Max rarity is the absolute maximum rarity you want to see.
-* Tags
+* Tags.
 Every regex is tagged. To only use AWS specific tags, use `AWS` as the tag.
 
 To see all tags, run `what --tags` 😄 
 
-* ExcludeTags
+* ExcludeTags.
 What tags do you _not_ want to see?
 
 Let's make another filter:
