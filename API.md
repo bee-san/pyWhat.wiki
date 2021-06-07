@@ -130,7 +130,7 @@ There are 2 ways to use distributions with identifiers.
 You can assign one per object:
 
 ```py
-r = identifier.Identifier(dist)
+r = Identifier(dist)
 r.identify(text, api=True)
 ```
 
