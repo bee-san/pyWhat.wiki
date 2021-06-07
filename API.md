@@ -112,4 +112,5 @@ filter3 = {"ExcludeTags": ["AWS"]}
 
 dist = Distribution(filter1) | Distribution(filter2)
 dist |= Distribution(filter3)
+r = identifier.Identifier(Distribution(filter1))
 ```
