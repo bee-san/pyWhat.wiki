@@ -1,6 +1,6 @@
 PyWhat has its own API, it will return a JSON object like:
 
-```
+```json
 {
     "File Signatures": null,
     "Language": null,
