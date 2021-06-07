@@ -87,6 +87,9 @@ filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifier
 filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
 
 dist = Distribution(filter1) & Distribution(filter2)
+
+r = identifier.Identifier(dist)
+r.identify(text, api=True)
 ```
 
 Or:
@@ -99,6 +102,9 @@ filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
 
 dist = Distribution(filter1) 
 dist &= Distribution(filter2)
+
+r = identifier.Identifier(dist)
+r.identify(text, api=True)
 ```
 
 We also support **logical or**! Get all the items in distribution1 or distribution2!
@@ -112,5 +118,7 @@ filter3 = {"ExcludeTags": ["AWS"]}
 
 dist = Distribution(filter1) | Distribution(filter2)
 dist |= Distribution(filter3)
-r = identifier.Identifier(Distribution(filter1))
+
+r = identifier.Identifier(dist)
+r.identify(text, api=True)
 ```
