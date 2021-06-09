@@ -29,8 +29,6 @@ id = Identifier()
 id.identify(text)
 ```
 
-This is sorted from most probable to least probable.
-
 ## Identifier.identify() parameters
 
 All parameters to identify() are keyword-only except the text itself.
