@@ -26,10 +26,23 @@ To use this API, run this code:
 ```py
 from pywhat import Identifier
 id = Identifier()
-id.identify(text, api=True)
+id.identify(text)
 ```
 
 This is sorted from most probable to least probable.
+
+## Identifier.identify() parameters
+
+All parameters to identify() are keyword-only except the text itself.
+
+```py
+id.identify(text,
+            only_text=False, # If this is True, PyWhat will not read data from the file
+            dist=None,       # Distribution to use (see below for more info regarding Distributions)
+            key=None,        # Key used for sorting, defaults to Keys.NONE (see below for more info regarding sorting)
+            reverse=False    # If this is True, the output is sorted in descending order
+)
+```
 
 # Filters & Distributions
 
@@ -88,8 +101,8 @@ filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
 
 dist = Distribution(filter1) & Distribution(filter2)
 
-r = identifier.Identifier(dist)
-r.identify(text, api=True)
+r = identifier.Identifier(dist=dist)
+r.identify(text)
 ```
 
 Or:
@@ -103,8 +116,8 @@ filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
 dist = Distribution(filter1) 
 dist &= Distribution(filter2)
 
-r = identifier.Identifier(dist)
-r.identify(text, api=True)
+r = identifier.Identifier(dist=dist)
+r.identify(text)
 ```
 
 We also support **logical or**! Get all the items in distribution1 or distribution2!
@@ -119,8 +132,8 @@ filter3 = {"ExcludeTags": ["AWS"]}
 dist = Distribution(filter1) | Distribution(filter2)
 dist |= Distribution(filter3)
 
-r = identifier.Identifier(dist)
-r.identify(text, api=True)
+r = identifier.Identifier(dist=dist)
+r.identify(text)
 ```
 
 ## Using Distributions and Identifier
@@ -130,13 +143,34 @@ There are 2 ways to use distributions with identifiers.
 You can assign one per object:
 
 ```py
-r = Identifier(dist)
-r.identify(text, api=True)
+r = Identifier(dist=dist)
+r.identify(text)
 ```
 
 Or you can call it in the identifier:
 
 ```py
 no_networking_tags = Distribution(filter2)
-r.identify(text, dist=no_networking_tags, api=True)
+r.identify(text, dist=no_networking_tags)
+```
+
+## Sorting
+
+
+Pywhat supports sorting. You can get sorted output this way:
+
+```py
+from pywhat import *
+r = Identifier()
+r.identify(text, key=Keys.RARITY) # returns matches sorted by rarity in ascending order
+r2 = Identifier(key=Keys.MATCHED, reverse=True)
+r2.identify(text) # returns matches sorted alphabetically in descending order
+```
+
+### Available keys
+```py
+Keys.NAME # Sort by the name of regex pattern
+Keys.RARITY # Sort by rarity
+Keys.MATCHED # Sort by a matched string
+Keys.NONE # No sorting is done (the default)
 ```
