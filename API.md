@@ -177,7 +177,7 @@ Keys.NONE # No sorting is done (the default)
 
 ## Searching within files and folders
 
-PyWhat always checks if input is a valid file/folder name or a path to a file. If it finds a folder match, PyWhat will recursively search it, and return matches for each file.
+PyWhat always checks if input is a valid file/folder name or a path to a file. If it finds a folder match, PyWhat will recursively search it, and return matches for each file, with `key` value being the filename. When PyWhat is searching only text, this value is `text`.
 
 To disable this behaviour and to treat all input as text, you can specify an `only_text` parameter.
 
