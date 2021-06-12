@@ -125,7 +125,7 @@ We also support **logical or**! Get all the items in distribution1 or distributi
 ```py
 from pywhat import pywhat_tags, Distribution
 
-filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
+filter1 = {"MinRarity": 0.3, "Tags": ["Networking", "AWS"], "ExcludeTags": ["Identifiers"]}
 filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
 filter3 = {"ExcludeTags": ["AWS"]}
 
