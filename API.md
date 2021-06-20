@@ -37,7 +37,7 @@ All parameters to identify() are keyword-only except the text itself.
 
 ```py
 id.identify(text,
-            only_text=False, # If this is True, PyWhat will not read data from the file
+            only_text=True, # If this is True, PyWhat will not read data from the file
             dist=None,       # Distribution to use (see below for more info regarding Distributions)
             key=None,        # Key used for sorting, defaults to Keys.NONE (see below for more info regarding sorting)
             reverse=False    # If this is True, the output is sorted in descending order
@@ -177,10 +177,10 @@ Keys.NONE # No sorting is done (the default)
 
 ## Searching within files and folders
 
-PyWhat always checks if input is a valid file/folder name or a path to a file. If it finds a folder match, PyWhat will recursively search it, and return matches for each file, with `key` value being the filename. When PyWhat is searching only text, this value is `text`.
-
-To disable this behaviour and to treat all input as text, you can specify an `only_text` parameter.
+PyWhat can check if input is a valid file/folder name or a path to a file. If it finds a folder match, PyWhat will recursively search it, and return matches for each file, with `key` value being the filename. When PyWhat is searching only text, this value is `text`. This behaviour is disabled in API. In order to search within files and folders, you can specify an `only_text=False` parameter.
 
 ```py
-out = r.identify("/Desktop/file.txt", only_text=True)
+out = r.identify("/Desktop/file.txt", only_text=False)
 ```
+
+File searching is enabled in CLI. To disable it pass `-o` or `--only-text` option.
