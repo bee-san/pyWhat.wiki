@@ -75,7 +75,11 @@ Max rarity is the absolute maximum rarity you want to see.
 * Tags.
 Every regex is tagged. To only use AWS specific tags, use `AWS` as the tag.
 
-To see all tags, run `what --tags` 😄 
+To see all tags, run `what --tags` 😄 or
+```py
+from pywhat import *
+print(pywhat_tags)
+```
 
 * ExcludeTags.
 What tags do you _not_ want to see?
