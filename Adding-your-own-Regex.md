@@ -5,7 +5,7 @@ Need help? Visit our discord! [http://discord.skerritt.blog](http://discord.sker
 
 * name (string): The name of the regex, I.E. IPv4 Address.
 
-* Regex (string): the regex itself
+* Regex (string): the regex itself. The regex should be in ^(your regex)$ format.
 
 plural_name (boolean): if the name has to be plural (latitude & longitude coordinates) please set this to True.
 
