@@ -6,16 +6,20 @@ PyWhat has its own API, it will return a JSON object like:
     "Regexes": {
         "text": [
             {
-                "Matched": "https://google.com",
+                "Matched": "127.0.0.1",
                 "Regex Pattern": {
-                    "Name": "Uniform Resource Locator (URL)",
-                    "Regex": "(?i)^(?:(?:(?:https?|ftp):)?//)(?:\\S+(?::\\S*)?@?)?(?:(?!(?:10|127)(?:\\.\\d{1,3}){3})(?!(?:169\\.254|192\\.168)(?:\\.\\d{1,3}){2})(?!172\\.(?:1[6-9]|2\\d|3[0-1])(?:\\.\\d{1,3}){2})(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z0-9¡-\uffff][a-z0-9¡-\uffff_-]{0,62})?[a-z0-9¡-\uffff]?\\.?)+?(?:[a-z¡-\uffff]+\\.?))(?::\\d{2,5})?(?:[/?#]\\S*)?$",
+                    "Name": "Internet Protocol (IP) Address Version 4",
+                    "Regex": "^((?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?::[0-9]{1,5})?)$",
                     "plural_name": False,
                     "Description": None,
                     "Rarity": 0.7,
+                    "URL": "https://www.shodan.io/host/",
                     "Tags": [
-                        "Identifiers"
-                    ]
+                        "Identifiers",
+                        "Networking",
+                        "IPv4"
+                    ],
+                    "Boundaryless Regex": "((?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?::[0-9]{1,5})?)"
                 }
             }
         ]
@@ -37,29 +41,33 @@ All parameters to identify() are keyword-only except the text itself.
 
 ```py
 id.identify(text,
-            only_text=True, # If this is True, PyWhat will not read data from the file
-            dist=None,       # Distribution to use (see below for more info regarding Distributions)
-            key=None,        # Key used for sorting, defaults to Keys.NONE (see below for more info regarding sorting)
-            reverse=False    # If this is True, the output is sorted in descending order
+            only_text=True,   # If this is True, PyWhat will not read data from the file
+            dist=None,        # Distribution to use (see below for more info regarding Distributions)
+            key=None,         # Key used for sorting, defaults to Keys.NONE (see below for more info regarding sorting)
+            reverse=False,    # If this is True, the output is sorted in descending order
+            boundaryless=None # Filter that defines what regexes should be boundaryless (see below for more info regarding boundaryless mode)
 )
 ```
 
 # Filters & Distributions
 
-To filter out what regexes should be used or shown, we can use _distributions_. A _distribution_ is just a regex list but with a _filter_ applied to it.
+PyWhat has its own filtration system. The core of it is a _Filter_ class.
+
+To filter out what regexes should be used or shown, we can use _distributions_. A _distribution_ is a filter with regex list.
 
 A nice use-case is Wannacry. Using distributions you can only get all the domains from malware (no crypto-addresses) and use that to auto-buy those domains if possible. Potentially stopping the malware if it has a built in kill-switch!
 
 We start by importing the necessary libraries:
 
 ```py
-from pywhat import pywhat_tags, Distribution
+from pywhat import pywhat_tags, Distribution, Filter
 ```
 
-Now we can make a filter:
+Now we can make a filter and a distribution:
 
 ```py
-filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
+filter1 = Filter({"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]})
+dist = Distribution(filter1)
 ```
 
 We only support:
@@ -87,23 +95,23 @@ What tags do you _not_ want to see?
 Let's make another filter:
 
 ```py
-from pywhat import pywhat_tags, Distribution
+from pywhat import pywhat_tags, Distribution, Filter
 
-filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
-filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
+filter1 = Filter({"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]})
+filter2 = Filter({"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]})
 ```
 
 ## Logical Operators
 
-Distributions support logical operators! Want every tag that's in both `filter1` and `filter2`?
+Distributions and Filters support logical operators! Want every tag that's in both `filter1` and `filter2`?
 
 ```py
-from pywhat import pywhat_tags, Distribution
+from pywhat import pywhat_tags, Distribution, Filter
 
-filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
-filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
+filter1 = Filter({"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]})
+filter2 = Filter({"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]})
 
-dist = Distribution(filter1) & Distribution(filter2)
+dist = Distribution(filter1 & filter2)
 
 r = identifier.Identifier(dist=dist)
 r.identify(text)
@@ -112,10 +120,10 @@ r.identify(text)
 Or:
 
 ```py
-from pywhat import pywhat_tags, Distribution
+from pywhat import pywhat_tags, Distribution, Filter
 
-filter1 = {"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]}
-filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
+filter1 = Filter({"MinRarity": 0.3, "Tags": ["Networking"], "ExcludeTags": ["Identifiers"]})
+filter2 = Filter({"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]})
 
 dist = Distribution(filter1) 
 dist &= Distribution(filter2)
@@ -127,11 +135,11 @@ r.identify(text)
 We also support **logical or**! Get all the items in distribution1 or distribution2!
 
 ```py
-from pywhat import pywhat_tags, Distribution
+from pywhat import pywhat_tags, Distribution, Filter
 
-filter1 = {"MinRarity": 0.3, "Tags": ["Networking", "AWS"], "ExcludeTags": ["Identifiers"]}
-filter2 = {"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]}
-filter3 = {"ExcludeTags": ["AWS"]}
+filter1 = Filter({"MinRarity": 0.3, "Tags": ["Networking", "AWS"], "ExcludeTags": ["Identifiers"]})
+filter2 = Filter({"MinRarity": 0.4, "MaxRarity": 0.8, "ExcludeTags": ["Media"]})
+filter3 = Filter({"ExcludeTags": ["AWS"]})
 
 dist = Distribution(filter1) | Distribution(filter2)
 dist |= Distribution(filter3)
@@ -156,6 +164,13 @@ Or you can call it in the identifier:
 ```py
 no_networking_tags = Distribution(filter2)
 r.identify(text, dist=no_networking_tags)
+```
+
+To get more information use:
+```py
+from pywhat import *
+help(Filter)
+help(Distribution)
 ```
 
 ## Sorting
@@ -188,3 +203,17 @@ out = r.identify("/Desktop/file.txt", only_text=False)
 ```
 
 File searching is enabled in CLI. To disable it pass `-o` or `--only-text` option.
+
+## Boundaryless mode
+
+API does not match inputs like "abcthm{kgh}jk" because the boundaryless mode is disabled by default. Boundaryless mode allows regexes to search within strings (in case of "abcthm{kgh}jk", pywhat can find "thm{kgh}" match). To enable it you need to create a filter denoting what regexes should be in boundaryless mode (see above for more info regarding the filtration system).
+
+```py
+from pywhat import *
+
+# All regexes that have 'Identifiers' or 'Cyber Security' tags and a rarity of 0.6 or higher will be in boundaryless mode.
+boundaryless = Filter({"Tags": ["Identifiers", "Cyber Security"], "MinRarity": 0.6}) 
+
+id = Identifier()
+id.identify("abcthm{kgh}jk", boundaryless=boundaryless)
+```
