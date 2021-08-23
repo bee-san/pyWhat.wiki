@@ -41,11 +41,12 @@ All parameters to identify() are keyword-only except the text itself.
 
 ```py
 id.identify(text,
-            only_text=True,   # If this is True, PyWhat will not read data from the file
-            dist=None,        # Distribution to use (see below for more info regarding Distributions)
-            key=None,         # Key used for sorting, defaults to Keys.NONE (see below for more info regarding sorting)
-            reverse=False,    # If this is True, the output is sorted in descending order
-            boundaryless=None # Filter that defines what regexes should be boundaryless (see below for more info regarding boundaryless mode)
+            only_text=True,        # If this is True, PyWhat will not read data from the file
+            dist=None,             # Distribution to use (see below for more info regarding Distributions)
+            key=None,              # Key used for sorting, defaults to Keys.NONE (see below for more info regarding sorting)
+            reverse=False,         # If this is True, the output is sorted in descending order
+            boundaryless=None,     # Filter that defines what regexes should be boundaryless (see below for more info regarding boundaryless mode)
+            search_filenames=False # If this is True, PyWhat will search the name of a file for identifiable info
 )
 ```
 
