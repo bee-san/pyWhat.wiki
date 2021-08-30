@@ -82,4 +82,4 @@ For example, the MasterCard number can be without spaces (like 5409010000000004)
 * `"startswith"` - if string starts with `first`, `second` will be included in the description
 * `"hashmap"` - Optimized version of `startswith` that uses hashmaps.
 
-Take a loook at [regex.json file](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json) for more examples.
+Take a look at [regex.json file](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json) for more examples.
