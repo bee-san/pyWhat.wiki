@@ -70,7 +70,8 @@ Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.bl
 
    Run `pytest` command in the PyWhat root directory to test. We also use different tools such as `isort` for sorting imports, `mypy` for type checking, and `black` for correct formatting. You may have to install and run some of them if CI check fails.
 
-4. __Now it is time to submit your PR!__
+4. __Now it is time to submit your pull request (PR)!__\
+   CI check status will be shown on the PR. Mantainers will review your PR, make suggestions if needed and merge it into PyWhat when it is ready. All CI checks need to pass for merge to happen.
 
 ---
 
