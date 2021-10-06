@@ -1,33 +1,78 @@
-Need help? Visit our discord! [http://discord.skerritt.blog](http://discord.skerritt.blog)
-# Adding Regex
-1. Visit our regex file [here](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json)
-2.  Add your Regex. Some notes on what the keys mean:
+Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.blog)
 
-* name (string): The name of the regex, I.E. IPv4 Address.
+# Adding regex to PyWhat
 
-* Regex (string): the regex itself. The regex should be in `^(your regex)$` format.
+1. __Writing and testing regex__\
+   First, take a few examples of what you want to match and head over to a tool like [regex101.com](https://regex101.com/), where you can write and test the regex to make sure it works.
 
-plural_name (boolean): if the name has to be plural (latitude & longitude coordinates) please set this to True.
+1. __Adding it to PyWhat database__\
+   When you have the regex, you can add it to our regex database, [regex.json](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json).
 
-* Description (string):  If the name is confusing, please add a description. "Social Security Number" -- the description would be a Wikipedia link explaining it's an American thing. Please do not include a description if the name is _not_ confusing.
+   Entry example:
+   ```json
+   {
+      "Name": "HackTheBox Flag Format",
+      "Regex": "(?i)^(hackthebox{.*}|htb{.*})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at https://hackthebox.eu",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ]
+   },
+   ```
+   Some notes on what each key means:
+   
+   * __name__ (string): The name of the regex, I.E. IPv4 Address.
 
-* URL (string): If there is a way to analyse the text online, put it here. An example is Latitude & Longitude coordinates with a URL linking to Google Maps. So it'd do `maps.google.com/place/`. This way it takes you directly there. Not all regex have URls. 
+   * __Regex__ (string): the regex itself. The regex should be in `^(your regex)$` format.
 
-* rarity (Float between 0.0 and 1.0): How unlikely is it to be a false-positive? 1 for very unlikely, 0 for very likely. ❗ Please place your regex in the file in the order of rarity from smallest to largest. So rarity of 0 will go at the bottom, rarity of 1 will go at the top.
+   * __plural_name__ (boolean): if the name has to be plural (latitude & longitude coordinates) please set this to True.
 
-* Tags (List of strings): A list of tags for the regex. If we already have a similar regex, please use those tags.
+   * __Description__ (string):  If the name is confusing, please add a description. "Social Security Number" -- the description would be a Wikipedia link explaining it's an American thing. Please do not include a description if the name is _not_ confusing.
 
-3. Write tests!
-* Write tests here:
-https://github.com/bee-san/pyWhat/blob/main/tests/test_regex_identifier.py
-and here:
-https://github.com/bee-san/pyWhat/blob/main/tests/test_click.py which uses this file: https://github.com/bee-san/pyWhat/blob/main/fixtures/file
+   * __URL__ (string): If there is a way to analyse the text online, put it here. When PyWhat finds a match, it will take that match and add it to the end of the URL. This way the URLs open directly that match and users can analyse it.
 
-Just copy and paste the other tests, but replace the:
-* Name
-* Inputted text
+      For example, when there is a Bitcoin match, a direct link to see transactions to and from that address is created and shown to users:\
+      `https://www.blockchain.com/btc/address/` + `1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY` = `https://www.blockchain.com/btc/address/1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY`
 
-It's important we properly test our code :-)
+
+
+   * __rarity__ (float between 1.0 and 0.0): How unlikely is it to be a false-positive? Think about how big of a chance there is of something completely different to match to your regex. Choose 1 for very unlikely, 0 for very likely. 
+
+      ❗ Please place your regex in the file __in the order of rarity__. Rarity of 1 will go at the top, rarity of 0 will go at the bottom.
+
+      Some tips on how to pick rarity:
+      * 1 - contains a word that is unique to it
+      * 0.7 - matches to a specific pattern and characters
+      * 0.5 - mostly matching to specific characters
+      * 0.3 - pretty broad, has only a few specific characters
+      * 0.2 - broad, almost no specific characters
+      * 0 - matches to almost everything
+
+   * __Tags__ (list of strings): A list of tags for the regex. If we already have a similar regex, please use those tags.
+
+2. __Adding tests__\
+   Add tests to [test_regex_identifier.py](https://github.com/bee-san/pyWhat/blob/main/tests/test_regex_identifier.py) and to [test_click.py](https://github.com/bee-san/pyWhat/blob/main/tests/test_click.py) which uses the [fixtures file](https://github.com/bee-san/pyWhat/blob/main/fixtures/file) (you have to add the example to it).
+
+   Just copy and paste the other tests, but replace the:
+   * Name
+   * Inputted text (example of what the regex should match to)
+
+   It's important we properly test our code :-)
+
+3. __Making sure CI checks all pass:__
+   * __Regex tests__ - This contains your regex test and previously added ones.
+   * __Sorted rarity__ - As noted above regex has to be sorted by rarity in the `regex.json`.
+   * __Regex format__ - Regex has to have the `^(your regex)$` format.
+   * __Missing keys__ - All keys noted above have to be specified for every regex.
+
+   Run `pytest` command in the PyWhat root directory to test. We also use different tools such as `isort` for sorting imports, `mypy` for type checking, and `black` for correct formatting. You may have to install and run some of them if CI check fails.
+
+4. __Now it is time to submit your PR!__
+
+---
 
 # Additional stuff
 
@@ -82,4 +127,4 @@ For example, the MasterCard number can be without spaces (like 5409010000000004)
 * `"startswith"` - if string starts with `first`, `second` will be included in the description
 * `"hashmap"` - Optimized version of `startswith` that uses hashmaps.
 
-Take a look at [regex.json file](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json) for more examples.
+Take a look at [regex.json](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json) for more examples.
