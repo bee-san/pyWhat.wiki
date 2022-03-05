@@ -2,10 +2,13 @@ Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.bl
 
 # Adding regex to PyWhat
 
-1. __Writing and testing regex__\
-   First, take a few examples of what you want to match and head over to a tool like [regex101.com](https://regex101.com/), where you can write and test the regex to make sure it works.
 
-1. __Adding it to PyWhat database__\
+1. __✍️ Writing and testing regex__\
+   Search for a few examples of what you want to match and head over to a tool like [regex101.com](https://regex101.com/), where you can write and test the regex to make sure it works as it should.
+
+<br>
+
+2. __🗄️ Adding it to PyWhat database__\
    When you have the regex, you can add it to our regex database, [regex.json](https://github.com/bee-san/pyWhat/blob/main/pywhat/Data/regex.json).
 
    Entry example:
@@ -19,7 +22,13 @@ Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.bl
       "URL": null,
       "Tags": [
          "CTF Flag"
-      ]
+      ],
+      "Examples": {
+         "Valid": [
+            "htb{just_a_test}"
+         ],
+         "Invalid": []
+      }
    },
    ```
    Some notes on what each key means:
@@ -35,8 +44,8 @@ Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.bl
    * __URL__ (string): If there is a way to analyse the text online, put it here. When PyWhat finds a match, it will take that match and add it to the end of the URL. This way the URLs open directly that match and users can analyse it.
 
       For example, when there is a Bitcoin match, a direct link to see transactions to and from that address is created and shown to users:\
-      `https://www.blockchain.com/btc/address/` + `1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY` = `https://www.blockchain.com/btc/address/1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY`
-
+      `https://www.blockchain.com/btc/address/` + `1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY`\
+      = `https://www.blockchain.com/btc/address/1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY`
 
 
    * __rarity__ (float between 1.0 and 0.0): How unlikely is it to be a false-positive? Think about how big of a chance there is of something completely different to match to your regex. Choose 1 for very unlikely, 0 for very likely. 
@@ -51,31 +60,38 @@ Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.bl
       * 0.2 - broad, almost no specific characters
       * 0 - matches to almost everything
 
-   * __Tags__ (list of strings): A list of tags for the regex. If we already have a similar regex, please use those tags.
+   * __Tags__ (list of strings): A list of tags for the regex. Like group name for multiple regexes. Users can the filter and run only If we already have a similar regex, please use those tags.
 
-2. __Adding tests__\
-   Add tests to [test_regex_identifier.py](https://github.com/bee-san/pyWhat/blob/main/tests/test_regex_identifier.py) and to [test_click.py](https://github.com/bee-san/pyWhat/blob/main/tests/test_click.py) which uses the [fixtures file](https://github.com/bee-san/pyWhat/blob/main/fixtures/file) (you have to add the example to it).
+<br>
 
-   Just copy and paste the other tests, but replace the:
-   * Name
-   * Inputted text (example of what the regex should match to)
+3. __🐛 Testing__\
+   Every regex has to be tested, so that we can ensure that after future modifications it is still working properly. There is another key in the database called __Examples__:
 
-   It's important we properly test our code :-)
+   * __Valid__ (list of strings): Contains examples that should match your regex. This way newly added regex can be regularly tested and it ensures that any future changes will not unnoticeably break the regex.
 
-3. __Making sure CI checks all pass:__
-   * __Regex tests__ - This contains your regex test and previously added ones.
+   * __Invalid__ (list of strings): Contains examples that look similar but are wrong and should not be matched. Maybe you encountered some examples that are wrong and had to modify the regex for it, so it did not match. Add that example here!
+
+
+<br>
+
+4. __✅ Making sure CI checks all pass:__
+   * __Regex tests__ - Make sure your added tests work.
    * __Sorted rarity__ - As noted above regex has to be sorted by rarity in the `regex.json`.
-   * __Regex format__ - Regex has to have the `^(your regex)$` format.
-   * __Missing keys__ - All keys noted above have to be specified for every regex.
+   * __Regex format__ - Your regex has to have the `^(your regex)$` format.
+   * __Missing keys__ - All database keys noted above have to be specified for every regex.
 
    Run `pytest` command in the PyWhat root directory to test. We also use different tools such as `isort` for sorting imports, `mypy` for type checking, and `black` for correct formatting. You may have to install and run some of them if CI check fails.
 
-4. __Now it is time to submit your pull request (PR)!__\
-   CI check status will be shown on the PR. Mantainers will review your PR, make suggestions if needed and merge it into PyWhat when it is ready. All CI checks need to pass for merge to happen.
+<br>
+
+5. __Now it is time to submit your pull request (PR)!__\
+   CI check status will be shown on the PR. Maintainers will review your PR, make suggestions if needed and merge it into PyWhat when it is ready. All CI checks need to pass for merge to happen.
+
+<br>
 
 ---
 
-# Additional stuff
+# Additional features
 
 ## Subcategories
 
