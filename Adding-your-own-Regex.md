@@ -65,11 +65,11 @@ Need help? Visit our discord! [discord.skerritt.blog](http://discord.skerritt.bl
 <br>
 
 3. __🐛 Testing__\
-   Every regex has to be tested, so that we can ensure that after future modifications it is still working properly. There is another key in the database called __Examples__:
+   Every regex has to be tested, so that we can ensure that any future modifications don't unnoticeably break the regex. There is another key in the database called __Examples__. We use it for our automated testing.
 
-   * __Valid__ (list of strings): Contains examples that should match your regex. This way newly added regex can be regularly tested and it ensures that any future changes will not unnoticeably break the regex.
+   * __Examples: Valid__ (list of strings): Contains examples that should match your regex.
 
-   * __Invalid__ (list of strings): Contains examples that look similar but are wrong and should not be matched. Maybe you encountered some examples that are wrong and had to modify the regex for it, so it did not match. Add that example here!
+   * __Examples: Invalid__ (list of strings): Contains examples that look similar but are wrong and should not be matched. Maybe you encountered some examples that are wrong and had to modify the regex for it to not match. Add that example here!
 
 
 <br>
